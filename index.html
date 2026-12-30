@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shamanyu Kashyap — Pond Ripple Portfolio · AI &amp; ML Engineer</title>
+  <meta name="description" content="Interactive pond-ripple portfolio of Shamanyu Kashyap — AI & ML Engineer, Full-Stack Developer, and Springer LNNS published researcher." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pond.css" />
+</head>
+<body>
+  <!-- Full-screen real-time pond ripple canvas -->
+  <canvas id="pondCanvas" aria-hidden="true"></canvas>
+  <div class="caustics" aria-hidden="true"></div>
+  <div class="waterline" id="waterline" aria-hidden="true"></div>
+
+  <!-- Floating liquid-glass navigation -->
+  <header class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-drop" aria-hidden="true"></span>
+      <span>shamanyu.dev</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button class="pond-pill mono" id="rainToggle" type="button">RAIN: ON</button>
+      <button class="pond-pill pond-pill-amber mono" id="dropStone" type="button">DROP STONE ◎</button>
+      <button class="nav-menu" id="navMenu" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#experience"><span>02</span>Experience</a>
+    <a href="#work"><span>03</span>Work</a>
+    <a href="#research"><span>04</span>Research</a>
+    <a href="#skills"><span>05</span>Skills</a>
+    <a href="#achievements"><span>06</span>Achievements</a>
+    <a href="#contact" class="amber"><span>07</span>Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-copy reveal is-visible">
+        <div class="hero-tag mono">
+          <span class="live-dot"></span>
+          OPEN TO SWE &amp; AI/ML ROLES · CU ’27
+        </div>
+
+        <h1 class="hero-title">
+          Shamanyu<br />
+          <span class="italic">Kashyap</span>
+        </h1>
+
+        <p class="hero-sub">
+          Crafting calm, intelligent software that ripples outward — from <strong>real-time computer vision</strong>
+          and <strong>explainable AI</strong> to resilient <strong>full-stack platforms</strong> and
+          peer-reviewed research.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-aqua mono">Explore Work <span>↓</span></a>
+          <button class="btn btn-glass mono" type="button" data-email="shamanyukashyap@gmail.com">Copy Email ⧉</button>
+        </div>
+
+        <div class="hero-socials mono">
+          <a href="#" data-social="github" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#" data-social="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="#" data-social="leetcode" target="_blank" rel="noopener">LeetCode ↗</a>
+          <a href="#" data-social="codeforces" target="_blank" rel="noopener">Codeforces ↗</a>
+        </div>
+      </div>
+
+      <!-- Portrait floating inside concentric animated pond ripples -->
+      <div class="portrait-stage reveal is-visible">
+        <span class="halo-ring halo-1" aria-hidden="true"></span>
+        <span class="halo-ring halo-2" aria-hidden="true"></span>
+        <span class="halo-ring halo-3" aria-hidden="true"></span>
+        <div class="portrait-orb">
+          <img src="assets/shamanyu.jpg" alt="Shamanyu Kashyap — AI &amp; ML Engineer" />
+          <div class="orb-caption mono"><b>AI/ML</b> · FULL-STACK · KHARAR, IN</div>
+        </div>
+        <div class="ripple-hint mono">[ Move cursor or click anywhere to ripple the pond ]</div>
+      </div>
+
+      <!-- Impact Metrics Glass Bar -->
+      <div class="metrics-strip glass reveal is-visible">
+        <div class="metric-box">
+          <span class="metric-num" data-count="334" data-suffix="+">334+</span>
+          <span class="metric-lbl mono">LeetCode Solved</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-num" data-count="62000" data-suffix="+" data-comma="true">62,000+</span>
+          <span class="metric-lbl mono">GPS Records Analyzed</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-num" data-count="50000" data-suffix="+" data-comma="true">50,000+</span>
+          <span class="metric-lbl mono">Internship Records</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-num">1<sup>st</sup></span>
+          <span class="metric-lbl mono">24h Prototype Hackathon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (01) ABOUT ==================== -->
+    <section class="section" id="about">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label mono">(01) ABOUT</span>
+          <h2 class="sec-title">Still water, <span class="italic amber">deep fundamentals</span></h2>
+        </div>
+        <span class="mono muted small">EDUCATION &amp; PROBLEM SOLVING</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card glass reveal">
+          <p class="body-lg">
+            I’m a Computer Science Engineering student specializing in <strong>AI &amp; Machine Learning</strong> at
+            Chandigarh University. My work unites strong CS fundamentals — Data Structures, Algorithms, OOP, DBMS, and
+            REST APIs — with backend architecture, full-stack platforms, and real-time computer vision.
+          </p>
+          <p class="body-md muted">
+            I’ve solved <strong>334+ problems on LeetCode</strong>, participated in <strong>9 hackathons</strong>
+            (winning 1st place in a 24-hour Prototype Hackathon), and co-authored research accepted in
+            <strong>Springer LNNS</strong>.
+          </p>
+          <div class="edu-strip">
+            <div>
+              <span class="mono aqua small">EDUCATION</span>
+              <h3>Chandigarh University</h3>
+              <p class="muted">B.E. in Computer Science Engineering (AI &amp; ML)</p>
+            </div>
+            <div class="edu-meta">
+              <span class="badge-soft mono">2023 – 2027</span>
+              <span class="edu-cgpa">CGPA <strong>7.74</strong> / 10</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dsa-card glass reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono aqua small">DSA PROFILE</span>
+            <span class="mono muted small">LEETCODE</span>
+          </div>
+          <div class="ring-box">
+            <svg viewBox="0 0 220 220" class="ring-svg" aria-label="LeetCode solved: 102 Easy, 165 Medium, 67 Hard">
+              <circle cx="110" cy="110" r="88" class="ring-track" />
+              <circle cx="110" cy="110" r="88" class="ring-seg seg-easy" data-len="168.8" data-offset="0" />
+              <circle cx="110" cy="110" r="88" class="ring-seg seg-med" data-len="273.1" data-offset="-168.8" />
+              <circle cx="110" cy="110" r="88" class="ring-seg seg-hard" data-len="111.0" data-offset="-441.9" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-total">334+</span>
+              <span class="mono muted small">SOLVED</span>
+            </div>
+          </div>
+          <div class="bar-rows">
+            <div class="bar-row"><span class="mono" style="color:var(--ok);">EASY</span><div class="bar-track"><div class="bar-fill" style="--w:30.5%;background:var(--ok);"></div></div><span class="mono">102</span></div>
+            <div class="bar-row"><span class="mono" style="color:var(--med);">MEDIUM</span><div class="bar-track"><div class="bar-fill" style="--w:49.4%;background:var(--med);"></div></div><span class="mono">165</span></div>
+            <div class="bar-row"><span class="mono" style="color:var(--hard);">HARD</span><div class="bar-track"><div class="bar-fill" style="--w:20.1%;background:var(--hard);"></div></div><span class="mono">67</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== (02) EXPERIENCE ==================== -->
+    <section class="section" id="experience">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label mono">(02) EXPERIENCE</span>
+          <h2 class="sec-title">Industry <span class="italic amber">impact</span></h2>
+        </div>
+        <span class="mono muted small">MAY 2025 – JUNE 2025</span>
+      </div>
+
+      <article class="exp-card glass reveal">
+        <div class="exp-top">
+          <div>
+            <span class="mono aqua small">INTERNSHIP</span>
+            <h3>Data Analyst Intern</h3>
+            <p class="exp-company">Bihar State Power Holding Company Ltd.</p>
+          </div>
+          <span class="badge-soft mono">PYTHON · PANDAS · VALIDATION</span>
+        </div>
+
+        <div class="exp-kpis">
+          <div><span class="kpi-val">50,000+</span><span class="mono muted small">Records analyzed</span></div>
+          <div><span class="kpi-val aqua">−30%</span><span class="mono muted small">Data inconsistencies</span></div>
+          <div><span class="kpi-val amber">5h → 3.5h</span><span class="mono muted small">Analysis turnaround</span></div>
+        </div>
+
+        <ul class="bullets">
+          <li>Processed and analyzed <strong>50,000+ records</strong> using Python and Pandas to support reporting and operational analysis.</li>
+          <li>Contributed to a reported <strong>30% reduction in data inconsistencies</strong> through structured data cleaning and validation.</li>
+          <li>Improved analysis efficiency, reducing analysis time from approximately <strong>5 hours to 3.5 hours</strong>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ==================== (03) SELECTED WORK ==================== -->
+    <section class="section" id="work">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label mono">(03) SELECTED WORK</span>
+          <h2 class="sec-title">Projects that <span class="italic aqua">ripple outward</span></h2>
+        </div>
+        <div class="filters">
+          <button class="filter-btn mono active" type="button" data-filter="all">All (03)</button>
+          <button class="filter-btn mono" type="button" data-filter="ai">AI / CV (01)</button>
+          <button class="filter-btn mono" type="button" data-filter="fullstack">Full-Stack (02)</button>
+        </div>
+      </div>
+
+      <div class="proj-grid">
+        <!-- Yogapathy -->
+        <article class="proj-card glass reveal" data-category="ai">
+          <div class="proj-vis">
+            <span class="vis-kicker mono">01 · COMPUTER VISION</span>
+            <svg viewBox="0 0 320 180" aria-hidden="true">
+              <circle cx="160" cy="90" r="64" fill="none" stroke="rgba(94,234,212,0.18)" stroke-width="1" />
+              <circle cx="160" cy="90" r="42" fill="none" stroke="rgba(247,184,87,0.2)" stroke-width="1" />
+              <g stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <line x1="160" y1="54" x2="160" y2="104" />
+                <line x1="160" y1="68" x2="112" y2="40" />
+                <line x1="160" y1="68" x2="208" y2="40" />
+                <line x1="160" y1="104" x2="160" y2="156" />
+                <line x1="160" y1="104" x2="192" y2="124" />
+                <line x1="192" y1="124" x2="162" y2="136" />
+              </g>
+              <g fill="#f7b857">
+                <circle cx="160" cy="42" r="8" fill="#eef7f5" stroke="#5eead4" stroke-width="2" />
+                <circle cx="112" cy="40" r="4" /><circle cx="208" cy="40" r="4" />
+                <circle cx="160" cy="104" r="4" /><circle cx="192" cy="124" r="4" /><circle cx="160" cy="156" r="4" />
+              </g>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <div class="proj-head"><h3>Yogapathy</h3><span class="live-badge amber-b mono">AI / XAI</span></div>
+            <p class="proj-sub">AI-Powered Yoga Pose Detection System</p>
+            <p class="proj-desc">Real-time pose detection and landmark tracking via MediaPipe &amp; OpenCV, TensorFlow accuracy scoring, correction suggestions, and SHAP/LIME explainability.</p>
+            <div class="tags mono"><span>Python</span><span>TensorFlow</span><span>OpenCV</span><span>MediaPipe</span><span>SHAP/LIME</span><span>FastAPI</span></div>
+            <div class="proj-foot">
+              <button class="btn-link mono open-modal" type="button" data-project="yogapathy">Case Study →</button>
+              <a class="link-soft mono" href="#" data-proj-link="yogapathy-code" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panchayat -->
+        <article class="proj-card glass reveal" data-category="fullstack">
+          <div class="proj-vis vis-warm">
+            <span class="vis-kicker mono">02 · FULL-STACK</span>
+            <svg viewBox="0 0 320 180" aria-hidden="true">
+              <circle cx="160" cy="90" r="56" fill="none" stroke="rgba(247,184,87,0.22)" stroke-width="1.2" />
+              <rect x="64" y="48" width="192" height="86" rx="12" fill="rgba(9,29,36,0.75)" stroke="rgba(153,246,228,0.28)" />
+              <rect x="82" y="68" width="46" height="16" rx="8" fill="rgba(77,226,207,0.28)" />
+              <rect x="137" y="68" width="46" height="16" rx="8" fill="rgba(247,184,87,0.3)" />
+              <rect x="192" y="68" width="46" height="16" rx="8" fill="rgba(94,234,212,0.22)" />
+              <rect x="82" y="96" width="156" height="8" rx="4" fill="rgba(238,247,245,0.22)" />
+              <rect x="82" y="112" width="112" height="8" rx="4" fill="rgba(143,177,174,0.28)" />
+            </svg>
+          </div>
+          <div class="proj-body">
+            <div class="proj-head"><h3>Panchayat</h3><span class="live-badge mono">● LIVE</span></div>
+            <p class="proj-sub">Governance Management Portal</p>
+            <p class="proj-desc">Citizen-centric portal for schemes, complaints, civic services &amp; project tracking — with custom RBAC (Admin, Citizen, Official), admin dashboard, and payments.</p>
+            <div class="tags mono"><span>React.js</span><span>Express.js</span><span>MySQL</span><span>Supabase</span><span>REST API</span></div>
+            <div class="proj-foot">
+              <button class="btn-link mono open-modal" type="button" data-project="panchayat">Case Study →</button>
+              <a class="link-soft mono" href="#" data-proj-link="panchayat-live" target="_blank" rel="noopener">Live Demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FoodBridge -->
+        <article class="proj-card glass reveal" data-category="fullstack">
+          <div class="proj-vis">
+            <span class="vis-kicker mono">03 · FULL-STACK</span>
+            <svg viewBox="0 0 320 180" aria-hidden="true">
+              <g stroke="rgba(153,246,228,0.32)" stroke-width="1.5" stroke-dasharray="4 4">
+                <line x1="72" y1="62" x2="160" y2="92" />
+                <line x1="78" y1="126" x2="160" y2="92" />
+                <line x1="160" y1="92" x2="246" y2="62" />
+                <line x1="160" y1="92" x2="242" y2="128" />
+              </g>
+              <circle cx="72" cy="62" r="14" fill="rgba(247,184,87,0.22)" stroke="#f7b857" stroke-width="1.5" />
+              <circle cx="78" cy="126" r="14" fill="rgba(247,184,87,0.22)" stroke="#f7b857" stroke-width="1.5" />
+              <circle cx="160" cy="92" r="24" fill="rgba(77,226,207,0.22)" stroke="#5eead4" stroke-width="2" />
+              <circle cx="246" cy="62" r="14" fill="rgba(94,234,212,0.22)" stroke="#5eead4" stroke-width="1.5" />
+              <circle cx="242" cy="128" r="14" fill="rgba(94,234,212,0.22)" stroke="#5eead4" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="proj-body">
+            <div class="proj-head"><h3>FoodBridge</h3><span class="live-badge mono">● LIVE</span></div>
+            <p class="proj-sub">Food Redistribution Platform</p>
+            <p class="proj-desc">Full-stack platform with user dashboard and food listing workflows powered by Node.js, REST APIs, and MongoDB — deployed on Vercel &amp; Render.</p>
+            <div class="tags mono"><span>React.js</span><span>Node.js</span><span>MongoDB</span><span>Vercel</span><span>Render</span></div>
+            <div class="proj-foot">
+              <button class="btn-link mono open-modal" type="button" data-project="foodbridge">Case Study →</button>
+              <a class="link-soft mono" href="#" data-proj-link="foodbridge-live" target="_blank" rel="noopener">Live Demo ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== (04) RESEARCH ==================== -->
+    <section class="section" id="research">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label mono">(04) RESEARCH PUBLICATION</span>
+          <h2 class="sec-title">Published in <span class="italic amber">Springer LNNS</span></h2>
+        </div>
+        <span class="mono muted small">MAY 2026</span>
+      </div>
+
+      <article class="research-card glass reveal">
+        <div>
+          <span class="pub-chip mono">AIR 2026 · NAZARBAYEV UNIVERSITY, KAZAKHSTAN</span>
+          <h3>Solar-Powered GPS-Based Bird Migration Tracking and Data Analysis Using Python</h3>
+          <ul class="bullets" style="margin-bottom:20px;">
+            <li>Co-authored research analyzing <strong>62,000+ GPS records</strong> spanning <strong>258 days</strong> using Python.</li>
+            <li>Applied <strong>Haversine formula</strong>, <strong>sinuosity index</strong>, and <strong>Pearson correlation</strong> to study migration patterns.</li>
+          </ul>
+          <div class="tags mono" style="margin:0;"><span>62,000+ GPS Records</span><span>258 Days</span><span>Haversine</span><span>Sinuosity Index</span><span>Pearson Correlation</span></div>
+        </div>
+        <div class="mig-box" aria-hidden="true">
+          <svg viewBox="0 0 360 220" width="100%">
+            <defs>
+              <linearGradient id="pondMig" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5eead4" />
+                <stop offset="100%" stop-color="#f7b857" />
+              </linearGradient>
+            </defs>
+            <path d="M 28 176 Q 112 72, 185 112 T 332 42" fill="none" stroke="rgba(153,246,228,0.14)" stroke-width="2" stroke-dasharray="5 5" />
+            <path class="mig-arc" pathLength="100" d="M 28 176 C 85 95, 148 148, 212 88 C 258 46, 294 72, 332 42" fill="none" stroke="url(#pondMig)" stroke-width="3" stroke-linecap="round" />
+            <circle cx="28" cy="176" r="6" fill="#5eead4" />
+            <circle cx="144" cy="118" r="3.5" fill="#eef7f5" />
+            <circle cx="212" cy="88" r="3.5" fill="#eef7f5" />
+            <circle cx="332" cy="42" r="7" fill="#f7b857" />
+            <text x="26" y="202" fill="#5eead4" font-family="JetBrains Mono" font-size="11">DAY 01</text>
+            <text x="284" y="28" fill="#f7b857" font-family="JetBrains Mono" font-size="11">DAY 258</text>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== (05) SKILLS ==================== -->
+    <section class="section" id="skills">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label mono">(05) TECHNICAL ARSENAL</span>
+          <h2 class="sec-title">Tools &amp; <span class="italic aqua">craft</span></h2>
+        </div>
+      </div>
+
+      <div class="skills-card glass reveal">
+        <div class="skill-row"><span class="skill-cat mono">01 / LANGUAGES</span><div class="skill-pills"><span>Python</span><span>C++</span><span>Java</span><span>JavaScript</span><span>SQL</span></div></div>
+        <div class="skill-row"><span class="skill-cat mono">02 / FRONTEND</span><div class="skill-pills"><span>React.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span></div></div>
+        <div class="skill-row"><span class="skill-cat mono">03 / BACKEND</span><div class="skill-pills"><span>FastAPI</span><span>Flask</span><span>Django</span><span>Node.js</span><span>Express.js</span><span>Spring Boot</span><span>REST APIs</span></div></div>
+        <div class="skill-row"><span class="skill-cat mono">04 / DATABASES</span><div class="skill-pills"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Supabase</span></div></div>
+        <div class="skill-row"><span class="skill-cat mono">05 / AI, ML &amp; XAI</span><div class="skill-pills"><span>TensorFlow</span><span>Scikit-learn</span><span>OpenCV</span><span>MediaPipe</span><span>SHAP</span><span>LIME</span><span>Deep Learning</span></div></div>
+        <div class="skill-row"><span class="skill-cat mono">06 / CORE CS</span><div class="skill-pills"><span>Data Structures &amp; Algorithms</span><span>OOP</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span></div></div>
+        <div class="skill-row"><span class="skill-cat mono">07 / TOOLS &amp; CLOUD</span><div class="skill-pills"><span>Git</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Linux</span><span>Postman</span><span>VS Code</span></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== (06) ACHIEVEMENTS ==================== -->
+    <section class="section" id="achievements">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-label mono">(06) ACHIEVEMENTS</span>
+          <h2 class="sec-title">Milestones along <span class="italic amber">the current</span></h2>
+        </div>
+      </div>
+
+      <div class="ach-grid">
+        <div class="ach-card glass reveal"><span class="ach-idx mono">01</span><div><h3>334+ LeetCode Problems Solved</h3><p>102 Easy · 165 Medium · 67 Hard across core DSA patterns.</p></div></div>
+        <div class="ach-card glass reveal"><span class="ach-idx mono">02</span><div><h3>1st Place — 24h Prototype Hackathon</h3><p>Top finish in a 24-hour sprint; participated in 9 hackathons overall.</p></div></div>
+        <div class="ach-card glass reveal"><span class="ach-idx mono">03</span><div><h3>Springer LNNS Co-Author</h3><p>AIR 2026, Nazarbayev University, Kazakhstan (62,000+ GPS records).</p></div></div>
+        <div class="ach-card glass reveal"><span class="ach-idx mono">04</span><div><h3>JEE Main &amp; Campus Recognition</h3><p>Qualified JEE Main; 1st place in a university Diwali event.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== (07) CONTACT ==================== -->
+    <section class="section" id="contact">
+      <div class="contact-card glass reveal">
+        <div>
+          <span class="sec-label mono">(07) CONTACT</span>
+          <h2 class="contact-title">Let’s create a <span class="italic amber">ripple</span> together.</h2>
+          <p class="body-md muted">Open to AI/ML &amp; Software Engineering internships, freelance builds, and research collaborations.</p>
+          <button class="email-btn" type="button" data-email="shamanyukashyap@gmail.com">shamanyukashyap@gmail.com <span class="mono small aqua">COPY ⧉</span></button>
+          <a href="tel:+917061264206" class="phone-link mono">+91 7061264206 · Kharar, Punjab, India</a>
+        </div>
+
+        <form class="c-form" id="cForm">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <textarea name="message" rows="3" placeholder="Tell me about the role or project…" required></textarea>
+          <button type="submit" class="btn btn-aqua mono" style="justify-content:center;">Send Message via Email →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© 2026 SHAMANYU KASHYAP · POND RIPPLE EDITION</span>
+    <div class="footer-links">
+      <a href="#" data-social="github" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" data-social="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" data-social="leetcode" target="_blank" rel="noopener">LeetCode</a>
+      <a href="#" data-social="codeforces" target="_blank" rel="noopener">Codeforces</a>
+      <a href="obsidian.html" class="amber">Obsidian Edition ↗</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-panel glass">
+      <button class="modal-close mono" id="mClose" type="button">ESC ✕</button>
+      <div class="mono aqua small" id="mTag"></div>
+      <h2 class="modal-title" id="mTitle"></h2>
+      <p class="amber" id="mSub" style="margin:0 0 14px;"></p>
+      <p class="body-lg" id="mOverview"></p>
+      <div class="mono muted small" style="margin:18px 0 8px;">HIGHLIGHTS</div>
+      <ul class="bullets" id="mBullets"></ul>
+      <div class="mono muted small" style="margin:20px 0 8px;">STACK</div>
+      <div class="tags mono" id="mTags"></div>
+      <a class="btn btn-aqua mono" id="mLink" href="#" target="_blank" rel="noopener" style="margin-top:8px;">Open ↗</a>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <script src="pond.js"></script>
+</body>
+</html>

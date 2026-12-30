@@ -1,0 +1,5 @@
+verify/
+verify_pond/
+.vercelignore
+.DS_Store
+Thumbs.db
